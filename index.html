@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grey | AI Automation Workflows</title>
+    <meta name="description" content="Freelance AI automation specialist building intelligent workflows for startups and businesses">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --text: #f5f5f5;
+            --muted: #888;
+            --accent: #00ff88;
+            --accent-dim: #00ff8833;
+            --card: #111;
+            --border: #222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .highlight {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: #00cc6a;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: border-color 0.2s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .service-card .price {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Case Studies */
+        .case-study {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-study h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-study .tag {
+            display: inline-block;
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .case-study p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .case-study ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-study li {
+            padding: 0.25rem 0;
+            color: var(--muted);
+        }
+
+        .case-study li::before {
+            content: "→ ";
+            color: var(--accent);
+        }
+
+        /* Contact */
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .contact-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero {
+                min-height: 60vh;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>
+                I build <span class="highlight">AI automation</span><br>
+                workflows that scale.
+            </h1>
+            <p>
+                Freelance automation specialist for startups and businesses.
+                I turn repetitive work into intelligent systems using OpenClaw,
+                Claude Code, and custom AI agents.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Start a Project</a>
+                <a href="#work" class="btn btn-secondary">See My Work</a>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services">
+            <h2>What I Build</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Founder Ops Automation</h3>
+                    <p>Inbox triage, investor outreach, daily briefings, CRM workflows. Everything a founder needs to stay focused on building.</p>
+                    <div class="price">$3,000 - $5,000</div>
+                </div>
+                <div class="service-card">
+                    <h3>Customer Onboarding</h3>
+                    <p>Automated welcome sequences, user activation flows, AI-powered support routing. Reduce churn from day one.</p>
+                    <div class="price">$5,000 - $8,000</div>
+                </div>
+                <div class="service-card">
+                    <h3>GTM Automation</h3>
+                    <p>LinkedIn outreach pipelines, content repurposing, lead scoring. Turn marketing into a repeatable machine.</p>
+                    <div class="price">$4,000 - $6,000</div>
+                </div>
+                <div class="service-card">
+                    <h3>Custom AI Agents</h3>
+                    <p>Tailored automation for your unique workflows. Claude Code, OpenClaw, or hybrid setups.</p>
+                    <div class="price">$2,000 - $10,000+</div>
+                </div>
+                <div class="service-card">
+                    <h3>Retainer Support</h3>
+                    <p>Ongoing maintenance, new workflows, monthly optimization. Your automation team on demand.</p>
+                    <div class="price">$2,000 - $4,000 / month</div>
+                </div>
+                <div class="service-card">
+                    <h3>OpenClaw Setup</h3>
+                    <p>Full OpenClaw installation, configuration, and skill development. Self-hosted AI on your infrastructure.</p>
+                    <div class="price">$1,500 - $3,000</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work -->
+        <section id="work">
+            <h2>Featured Work</h2>
+            
+            <div class="case-study">
+                <span class="tag">Marketplace Platform</span>
+                <h3>iFixediT — Full Founder Operations Stack</h3>
+                <p>
+                    Built a complete automation stack for a tech support marketplace founder.
+                    Handles investor outreach, GTM execution, content creation, compliance tracking,
+                    and partner recruitment across multiple brand verticals.
+                </p>
+                <ul>
+                    <li>LinkedIn investor outreach (2,994 investors, 25/day automated)</li>
+                    <li>Weekly GTM briefings with metric analysis and pivot recommendations</li>
+                    <li>Dual-brand content creation (business + gaming/streaming)</li>
+                    <li>Compliance deadline tracker with proactive alerts</li>
+                    <li>Small business waitlist outreach campaigns</li>
+                    <li>Level 2/3 agent recruitment and qualification workflows</li>
+                    <li>Notion CRM and knowledge base integration</li>
+                </ul>
+                <p><strong>Stack:</strong> OpenClaw, Python, Notion API, LinkedIn automation, Gmail OAuth</p>
+            </div>
+
+            <div class="case-study">
+                <span class="tag">Lead Generation</span>
+                <h3>LinkedIn Investor Outreach System</h3>
+                <p>
+                    End-to-end investor outreach automation for seed-stage startups.
+                    Filters investor databases, personalizes connection requests based on
+                    profile analysis, and tracks all interactions in Notion.
+                </p>
+                <ul>
+                    <li>CSV/Excel investor list parsing and filtering</li>
+                    <li>Profile-based personalization hooks</li>
+                    <li>300-character connection request drafting</li>
+                    <li>Daily limit enforcement (25/day cap)</li>
+                    <li>Follow-up sequence automation</li>
+                    <li>Notion CRM integration</li>
+                </ul>
+                <p><strong>Stack:</strong> Python, OpenClaw, Notion API, browser automation</p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Let's Build Something</h2>
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">
+                Ready to automate your operations? I take on 2-3 clients per month.
+                Tell me about your workflow challenges and I'll show you what's possible.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:your-email@example.com">Email</a>
+                <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+                <a href="https://twitter.com/yourhandle" target="_blank">Twitter/X</a>
+                <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with OpenClaw • Hosted on GitHub Pages</p>
+            <p style="margin-top: 0.5rem;">© 2026 Grey. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
